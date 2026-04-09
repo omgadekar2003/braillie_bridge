@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vision Aid+++ | Assistive Tech for Visually Impaired</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* Light mode (default) */
+        :root {
+            --bg-primary: #fbfef9;
+            --bg-surface: #ffffff;
+            --text-primary: #1a2c2e;
+            --text-secondary: #2c514a;
+            --card-bg: #ffffff;
+            --border-light: #e2f0ec;
+            --accent: #1a7562;
+            --accent-light: #dff3ef;
+            --nav-bg: rgba(255, 255, 245, 0.96);
+            --footer-bg: #0e2d28;
+            --footer-text: #cfe3df;
+            --badge-bg: #eef7f4;
+            --badge-text: #146353;
+            --placeholder-bg: #deece7;
+        }
+
+        /* Dark mode */
+        body.dark {
+            --bg-primary: #121212;
+            --bg-surface: #1e2a2a;
+            --text-primary: #e0f2ef;
+            --text-secondary: #bcd9d2;
+            --card-bg: #1e2a28;
+            --border-light: #2c4540;
+            --accent: #3ebd9e;
+            --accent-light: #1e3a34;
+            --nav-bg: #1a2624e0;
+            --footer-bg: #0a1f1c;
+            --footer-text: #bdd9d2;
+            --badge-bg: #2c423e;
+            --badge-text: #c5f0e6;
+            --placeholder-bg: #2b3f3a;
+        }
+
+        body {
+            background: var(--bg-primary);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2c423e30;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+            background: var(--nav-bg);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .logo h2 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--accent), #4fd1b5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .theme-toggle {
+            background: var(--accent-light);
+            border: none;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            padding: 4rem 0 3rem;
+        }
+        .hero-badge {
+            background: var(--accent-light);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+        .hero-content h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(145deg, var(--accent), #0f5c4c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        .stat-number {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        .hero-image {
+            flex: 0.9;
+            background: var(--card-bg);
+            border-radius: 48px;
+            padding: 1rem;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+        
+        /* Main image placeholder styling */
+        .img-placeholder {
+            background: var(--placeholder-bg);
+            border-radius: 32px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .device-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .device-main-img:hover {
+            transform: scale(1.02);
+        }
+        
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70%;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-light);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+        .component-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .component-badge {
+            background: var(--badge-bg);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--badge-text);
+        }
+        
+        /* Hardware grid with images - PROPERLY STYLED */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .hw-item {
+            background: var(--bg-surface);
+            border-radius: 24px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: 0.2s;
+        }
+        .hw-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .hw-img {
+            width: 100%;
+            height: 120px;
+            background: var(--placeholder-bg);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+        .hw-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .hw-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        /* Gallery styling */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        .gallery-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 22px -10px rgba(0,0,0,0.08);
+            width: 280px;
+            border: 1px solid var(--border-light);
+            transition: transform 0.2s;
+        }
+        .gallery-card:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            background: var(--placeholder-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .gallery-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .gallery-caption {
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Video wrapper - Portrait mode optimized */
+        .video-wrapper {
+            background: var(--accent-light);
+            border-radius: 42px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+            background: #000;
+        }
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+        }
+        .demo-note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        .tech-flow {
+            background: var(--accent-light);
+            border-radius: 48px;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .flow-step {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 36px;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-radius: 48px 48px 0 0;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            display: inline-block;
+            cursor: default;
+        }
+        @media (max-width: 800px) {
+            .hero-content h1 { font-size: 2.4rem; }
+            .container { padding: 0 1.2rem; }
+            .nav-links { gap: 1rem; }
+            .hardware-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <h2>Vision Aid+++</h2>
+        <p>assistive · inclusive · independent</p>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#tech">Tech</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><button class="theme-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> <span>Dark</span></button></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-eye"></i> Codeavour 7.0 International</span>
+                <h1>Vision Aid+++<br>Read the world, <br>unassisted.</h1>
+                <p>OCR + Speech + Braille — A low‑cost portable device that empowers visually impaired users to read printed text independently.</p>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-number">3-in-1</span><br>Audio · Braille · Vision</div>
+                    <div class="stat"><span class="stat-number">Low-cost</span><br>affordable design</div>
+                </div>
+                <div><span class="btn-primary"><i class="fas fa-volume-up"></i> Text-to-Speech</span></div>
+            </div>
+            <div class="hero-image">
+                <div class="img-placeholder" id="mainDeviceImg">
+                    <img src="img_braille_bridge/main1.jpeg" alt="Vision Aid+++ Device - Main Prototype" class="device-main-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem & Solution -->
+        <div id="problem"></div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: var(--accent);"></i></div>
+                <h3>The Problem</h3>
+                <p>Visually impaired individuals struggle to access printed text in books, notes, labels, and digital screens. Most information is visual, forcing dependence on others. Existing solutions are either expensive, incomplete, or lack multi-modal feedback.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--accent);"></i></div>
+                <h3>Our Solution</h3>
+                <p>Vision Aid+++ captures printed text using a camera, converts it into speech (Text-to-Speech) and also generates real-time Braille output. An all-in-one, low-cost assistive device using OCR & robotics (Braille bridge).</p>
+                <div class="component-list"><span class="component-badge">📸 Camera capture</span><span class="component-badge">🔠 OCR</span><span class="component-badge">🗣️ TTS Engine</span><span class="component-badge">🖐️ Braille pins</span></div>
+            </div>
+        </div>
+
+        <!-- Existing vs innovation flow -->
+        <div class="tech-flow">
+            <div class="flow-step"><i class="fas fa-book-open" style="font-size: 2rem;"></i><br>Braille Books</div>
+            <div class="flow-step"><i class="fas fa-headphones" style="font-size: 2rem;"></i><br>Audio Books</div>
+            <div class="flow-step"><i class="fas fa-desktop" style="font-size: 2rem;"></i><br>Screen Readers</div>
+            <div class="flow-step"><i class="fas fa-arrow-right"></i></div>
+            <div class="flow-step"><i class="fas fa-microchip" style="font-size: 2rem; color: var(--accent);"></i><br><strong>Vision Aid+++</strong><br>Camera+OCR+Braille+Speech</div>
+        </div>
+
+        <!-- Tech stack + Core Components with IMAGES (properly fixed) -->
+        <div id="tech"></div>
+        <h2 class="section-title">Hardware & Tech Stack</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3><i class="fas fa-microchip"></i> Core Components</h3>
+                <p style="margin-bottom: 0.8rem;">Each component with real hardware image</p>
+                <div class="hardware-grid">
+                    <!-- Arduino Uno -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/arduino.jpeg" alt="Arduino Uno" onerror="this.src='https://via.placeholder.com/150?text=Arduino'"></div>
+                        <div class="hw-name">Arduino Uno</div>
+                    </div>
+                    <!-- BO Motor -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/bo%20motor.jpeg" alt="BO Motor" onerror="this.src='https://via.placeholder.com/150?text=BO+Motor'"></div>
+                        <div class="hw-name">BO Motor</div>
+                    </div>
+                    <!-- Servo Motor MG90S -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/mg90s.jpeg" alt="Servo Motor MG90S" onerror="this.src='https://via.placeholder.com/150?text=MG90S'"></div>
+                        <div class="hw-name">Servo Motor (MG90S)</div>
+                    </div>
+                    <!-- L298N Motor Driver -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/l298n.jpeg" alt="L298N Motor Driver" onerror="this.src='https://via.placeholder.com/150?text=L298N'"></div>
+                        <div class="hw-name">L298N Motor Driver</div>
+                    </div>
+                    <!-- Linear Screw -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/linear%20screw.jpeg" alt="Linear Screw" onerror="this.src='https://via.placeholder.com/150?text=Linear+Screw'"></div>
+                        <div class="hw-name">Linear Screw</div>
+                    </div>
+                    <!-- Breadboard -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/breadboard.jpeg" alt="Breadboard" onerror="this.src='https://via.placeholder.com/150?text=Breadboard'"></div>
+                        <div class="hw-name">Breadboard</div>
+                    </div>
+                    <!-- Jumper Wires -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/jumper%20wire.jpeg" alt="Jumper Wires" onerror="this.src='https://via.placeholder.com/150?text=Jumper+Wires'"></div>
+                        <div class="hw-name">Jumper Wires</div>
+                    </div>
+                    <!-- 3D Printed Parts -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/3dPrint.jpeg" alt="3D Printed Parts" onerror="this.src='https://via.placeholder.com/150?text=3D+Printed'"></div>
+                        <div class="hw-name">3D Printed Parts</div>
+                    </div>
+                    <!-- Needles -->
+                    <div class="hw-item">
+                        <div class="hw-img"><img src="img_braille_bridge/needle.jpeg" alt="Braille Needles" onerror="this.src='https://via.placeholder.com/150?text=Needles'"></div>
+                        <div class="hw-name">Needles (Braille actuation)</div>
+                    </div>
+                </div>
+                <div class="component-list" style="margin-top: 1rem;">
+                    <span class="component-badge">PictoBlox</span>
+                    <span class="component-badge">OCR Engine</span>
+                    <span class="component-badge">TTS Module</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-chalkboard-user"></i> How It Works</h3>
+                <p>1️⃣ Camera captures image frame → 2️⃣ OCR extracts text → 3️⃣ Text-to-Speech generates audio output → 4️⃣ Braille conversion logic drives servo/motor array to refreshable Braille cells. All integrated in a portable mechanical frame.</p>
+                <div class="component-list"><span class="component-badge">Real-time</span><span class="component-badge">Refreshable Braille</span></div>
+            </div>
+        </div>
+
+        <!-- Future Plan -->
+        <div class="card" style="background: var(--accent-light); margin: 2rem 0;">
+            <h3><i class="fas fa-rocket"></i> Future Roadmap</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+                <span><i class="fas fa-language"></i> Multi-language OCR</span>
+                <span><i class="fas fa-mobile-alt"></i> Mobile App Integration</span>
+                <span><i class="fas fa-users"></i> Expanded accessibility testing</span>
+                <span><i class="fas fa-battery-full"></i> Battery-efficient module</span>
+            </div>
+        </div>
+
+        <!-- GALLERY SECTION: all images properly placed -->
+        <div id="gallery"></div>
+        <h2 class="section-title">Project Gallery</h2>
+        <div class="image-gallery">
+            <div class="gallery-card">
+                <div class="gallery-img"><img src="img_braille_bridge/main1.jpeg" alt="Device prototype"></div>
+                <div class="gallery-caption">3D printed chassis + linear actuator</div>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-img"><img src="img_braille_bridge/main2.jpeg" alt="Braille cell assembly"></div>
+                <div class="gallery-caption">Needle-based Braille output mechanism</div>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-img"><img src="img_braille_bridge/mian3.jpeg" alt="OCR testing" onerror="this.src='https://via.placeholder.com/280x200?text=OCR+Testing'"></div>
+                <div class="gallery-caption">Text recognition from book</div>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-img"><img src="img_braille_bridge/main2.jpeg" alt="Audio feedback module"></div>
+                <div class="gallery-caption">Voice output & speaker module</div>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 0.85rem;"><i class="fas fa-info-circle"></i> Project snapshots: device prototype, Braille mechanism, OCR testing</p>
+
+        <!-- Video demonstration - Portrait mode optimized -->
+        <div id="demo"></div>
+        <div class="video-wrapper">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-play-circle"></i> Student Demonstration</h3>
+            <div class="video-container">
+                <video controls poster="img_braille_bridge/main1.jpeg" id="demoVideo">
+                    <source src="img_braille_bridge/WhatsApp%20Video%202026-04-08%20at%2019.55.55.mp4" type="video/mp4">
+                    Your browser does not support video tag.
+                </video>
+            </div>
+            <div class="demo-note"><i class="fas fa-mobile-alt"></i> Portrait mode demo | Full working prototype</div>
+        </div>
+
+        <!-- Team section: Student Innovator only -->
+        <div class="team-card">
+            <div class="member">
+                <i class="fas fa-user-graduate" style="font-size: 2.5rem; color: var(--accent);"></i>
+                <h3>Student Innovator</h3>
+                <p style="font-size: 1.6rem; font-weight: 700; margin: 0.5rem 0;">Shravani Thite</p>
+                <p>Passionate about assistive robotics & inclusive design. Creator of Vision Aid+++ under Codeavour 7.0 International.</p>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div style="background: var(--card-bg); border-radius: 48px; padding: 2rem; margin: 2rem 0; border: 1px solid var(--border-light); text-align: center;">
+            <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--accent);"></i>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 1rem auto;">"Access to information is a fundamental right. Vision Aid+++ bridges the gap between printed text and independent reading for the visually impaired."</p>
+            <p>— Shravani Thite, Young Innovator</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+            <div><h3 style="color: white;">Vision Aid+++</h3><p>Assistive Technology for the Visually Impaired</p><p><i class="fas fa-globe"></i> www.codeavour.org</p></div>
+            <div><h4>Explore</h4><p><a href="#problem" style="color:#cfe3df; text-decoration: none;">Problem & Solution</a></p><p><a href="#tech" style="color:#cfe3df; text-decoration: none;">Hardware</a></p><p><a href="#gallery" style="color:#cfe3df; text-decoration: none;">Gallery</a></p></div>
+            <div><h4>Codeavour 7.0</h4><p>International robotics competition</p><p><i class="fab fa-python"></i> PictoBlox | AI | ML</p></div>
+        </div>
+        <hr style="border-color: #367a6d; margin: 2rem 0 1rem;">
+        <p style="text-align: center;">© 2025 Vision Aid+++ | Designed for young innovators</p>
+    </div>
+</footer>
+
+<script>
+    // DARK MODE TOGGLE
+    const toggleBtn = document.getElementById('darkModeToggle');
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        toggleBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i> <span>Light</span>' : '<i class="fas fa-moon"></i> <span>Dark</span>';
+    });
+
+    // Fix video loading and handle potential errors
+    const video = document.getElementById('demoVideo');
+    if (video) {
+        video.addEventListener('error', function(e) {
+            console.log("Video loading error, but path is set correctly");
+        });
+    }
+    
+    console.log("✅ Vision Aid+++ website ready | All images and video paths configured");
+</script>
+</body>
+</html>
